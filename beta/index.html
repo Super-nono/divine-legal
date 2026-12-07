@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Divine bêta</title>
+<meta name="description" content="Rejoignez la bêta de Divine sur iPhone ou Android.">
+<meta property="og:title" content="Rejoignez la bêta de Divine">
+<meta property="og:description" content="Votre cave, vos dégustations, et le bon moment pour ouvrir chaque bouteille.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181411" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --background: #FFFFFF; --surface: #FBF9F5; --surfaceAccent: #F6EBEA;
+    --border: #F0EBE1; --borderStrong: #E8E1D3;
+    --ink: #14100C; --inkSecondary: #5A4E42; --muted: #70665C; --faint: #7D7160;
+    --bordeaux: #962231; --bordeauxText: #962231; --primaryFg: #FFFFFF;
+    --shadowPrimary: 0 8px 20px rgba(150, 34, 49, .22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #181411; --surface: #221C18; --surfaceAccent: #371F22;
+      --border: #2D2622; --borderStrong: #3A322C;
+      --ink: #F2EDE6; --inkSecondary: #C7BEB2; --muted: #ADA194; --faint: #968A79;
+      --bordeaux: #BE4454; --bordeauxText: #D6808B; --primaryFg: #FFFFFF;
+      --shadowPrimary: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--background); color: var(--ink);
+    font-family: Figtree, -apple-system, system-ui, sans-serif; line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) 24px max(48px, env(safe-area-inset-bottom)); }
+  .wordmark { font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--bordeauxText); margin: 0 0 28px; }
+  h1 { font-size: 34px; line-height: 38px; font-weight: 600; letter-spacing: -.022em; margin: 0 0 12px; }
+  .lead { font-size: 17px; color: var(--inkSecondary); margin: 0 0 32px; }
+  section { border-top: 1px solid var(--border); padding: 24px 0 28px; }
+  section .step:last-child { margin-bottom: 0; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 6px; }
+  h2 { font-size: 22px; font-weight: 600; letter-spacing: -.015em; margin: 0 0 14px; }
+  .step { display: grid; grid-template-columns: 32px 1fr; gap: 14px; margin: 0 0 22px; }
+  .num {
+    width: 32px; height: 32px; border-radius: 999px; background: var(--surfaceAccent); color: var(--bordeauxText);
+    font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center;
+  }
+  .step p, .text { font-size: 15px; color: var(--ink); margin: 4px 0 14px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px;
+    border-radius: 999px; background: var(--bordeaux); color: var(--primaryFg); text-decoration: none;
+    font-weight: 600; font-size: 16px; box-shadow: var(--shadowPrimary); transition: transform .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 3px solid var(--bordeauxText); outline-offset: 3px; }
+  details { border-top: 1px solid var(--border); padding: 18px 0 0; }
+  summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--bordeauxText); list-style: none; min-height: 44px; display: flex; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  details > section { border-top: 0; padding-top: 8px; }
+  footer { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 18px; font-size: 13.5px; color: var(--muted); }
+  footer a { color: var(--bordeauxText); }
+  .lang { margin-top: 10px; font-size: 13px; color: var(--faint); }
+  .lang a { color: var(--faint); text-decoration: none; margin-right: 10px; display: inline-block; min-height: 32px; line-height: 32px; }
+  .lang a[aria-current="true"] { color: var(--bordeauxText); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="wordmark">Divine</p>
+  <h1 data-t="title">Rejoignez la bêta de Divine</h1>
+  <p class="lead" data-t="lead">Votre cave, vos dégustations, et le bon moment pour ouvrir chaque bouteille. Merci de tester l'app avant sa sortie !</p>
+
+  <div id="principal"></div>
+  <details id="autre" hidden><summary data-t="other">Autre appareil</summary><div id="secondaire"></div></details>
+
+  <section id="ios">
+    <h2 data-t="ios_h">Sur iPhone</h2>
+    <p class="text" data-t="ios_p">L'app s'installe par TestFlight, l'outil de test d'Apple. Le lien vous guide pour l'installer si besoin.</p>
+    <a class="btn" href="https://testflight.apple.com/join/ZmJKbMmN" data-t="ios_btn">Installer avec TestFlight</a>
+  </section>
+
+  <section id="android">
+    <h2 data-t="and_h">Sur Android</h2>
+    <div class="step">
+      <span class="num" aria-hidden="true">1</span>
+      <div>
+        <p data-t="and_1">Rejoignez le groupe des testeurs avec votre compte Google (celui de votre Play Store).</p>
+        <a class="btn" href="https://groups.google.com/g/divine-app-beta" data-t="and_1btn">Rejoindre le groupe</a>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num" aria-hidden="true">2</span>
+      <div>
+        <p data-t="and_2">Puis acceptez l'invitation et installez Divine depuis Google Play. Comptez quelques minutes après l'étape 1.</p>
+        <a class="btn" href="https://play.google.com/apps/testing/com.divincave.app" data-t="and_2btn">Installer depuis Google Play</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-t="feedback">Un souci, une idée ? Écrivez-nous à</span> <a href="mailto:divine@mailo.com">divine@mailo.com</a>.
+    <nav class="lang" aria-label="Langue"></nav>
+  </footer>
+</main>
+<script>
+(function () {
+  var T = {
+    fr: { title: "Rejoignez la bêta de Divine", lead: "Votre cave, vos dégustations, et le bon moment pour ouvrir chaque bouteille. Merci de tester l'app avant sa sortie !", other: "Autre appareil", ios_h: "Sur iPhone", ios_p: "L'app s'installe par TestFlight, l'outil de test d'Apple. Le lien vous guide pour l'installer si besoin.", ios_btn: "Installer avec TestFlight", and_h: "Sur Android", and_1: "Rejoignez le groupe des testeurs avec votre compte Google (celui de votre Play Store).", and_1btn: "Rejoindre le groupe", and_2: "Puis acceptez l'invitation et installez Divine depuis Google Play. Comptez quelques minutes après l'étape 1.", and_2btn: "Installer depuis Google Play", feedback: "Un souci, une idée ? Écrivez-nous à" },
+    en: { title: "Join the Divine beta", lead: "Your cellar, your tastings, and the right moment to open every bottle. Thanks for testing the app before launch!", other: "Other device", ios_h: "On iPhone", ios_p: "The app installs through TestFlight, Apple's testing app. The link walks you through installing it if needed.", ios_btn: "Install with TestFlight", and_h: "On Android", and_1: "Join the testers group with your Google account (the one on your Play Store).", and_1btn: "Join the group", and_2: "Then accept the invitation and install Divine from Google Play. Allow a few minutes after step 1.", and_2btn: "Install from Google Play", feedback: "A problem, an idea? Write to us at" },
+    de: { title: "Mach mit bei der Divine-Beta", lead: "Dein Weinkeller, deine Verkostungen und der richtige Moment, jede Flasche zu öffnen. Danke, dass du die App vor dem Start testest!", other: "Anderes Gerät", ios_h: "Auf dem iPhone", ios_p: "Die App wird über TestFlight installiert, Apples Test-App. Der Link hilft dir bei Bedarf bei der Installation.", ios_btn: "Mit TestFlight installieren", and_h: "Auf Android", and_1: "Tritt mit deinem Google-Konto (dem deines Play Store) der Testergruppe bei.", and_1btn: "Gruppe beitreten", and_2: "Nimm dann die Einladung an und installiere Divine über Google Play. Warte nach Schritt 1 ein paar Minuten.", and_2btn: "Über Google Play installieren", feedback: "Ein Problem, eine Idee? Schreib uns an" },
+    es: { title: "Únete a la beta de Divine", lead: "Tu bodega, tus catas y el momento justo para abrir cada botella. ¡Gracias por probar la app antes de su lanzamiento!", other: "Otro dispositivo", ios_h: "En iPhone", ios_p: "La app se instala con TestFlight, la herramienta de pruebas de Apple. El enlace te guía para instalarla si hace falta.", ios_btn: "Instalar con TestFlight", and_h: "En Android", and_1: "Únete al grupo de testers con tu cuenta de Google (la de tu Play Store).", and_1btn: "Unirme al grupo", and_2: "Después acepta la invitación e instala Divine desde Google Play. Espera unos minutos tras el paso 1.", and_2btn: "Instalar desde Google Play", feedback: "¿Un problema, una idea? Escríbenos a" },
+    it: { title: "Partecipa alla beta di Divine", lead: "La tua cantina, le tue degustazioni e il momento giusto per aprire ogni bottiglia. Grazie per provare l'app prima del lancio!", other: "Altro dispositivo", ios_h: "Su iPhone", ios_p: "L'app si installa con TestFlight, lo strumento di test di Apple. Il link ti guida nell'installazione se serve.", ios_btn: "Installa con TestFlight", and_h: "Su Android", and_1: "Unisciti al gruppo dei tester con il tuo account Google (quello del Play Store).", and_1btn: "Unisciti al gruppo", and_2: "Poi accetta l'invito e installa Divine da Google Play. Attendi qualche minuto dopo il passo 1.", and_2btn: "Installa da Google Play", feedback: "Un problema, un'idea? Scrivici a" },
+    nl: { title: "Doe mee aan de bèta van Divine", lead: "Je wijnkelder, je proeverijen en het juiste moment om elke fles te openen. Bedankt dat je de app test vóór de lancering!", other: "Ander apparaat", ios_h: "Op iPhone", ios_p: "De app wordt geïnstalleerd via TestFlight, de testapp van Apple. De link helpt je die zo nodig te installeren.", ios_btn: "Installeren met TestFlight", and_h: "Op Android", and_1: "Word lid van de testersgroep met je Google-account (dat van je Play Store).", and_1btn: "Lid worden van de groep", and_2: "Accepteer daarna de uitnodiging en installeer Divine via Google Play. Wacht na stap 1 een paar minuten.", and_2btn: "Installeren via Google Play", feedback: "Een probleem, een idee? Mail ons op" },
+    pt: { title: "Participe na beta do Divine", lead: "A sua garrafeira, as suas provas e o momento certo para abrir cada garrafa. Obrigado por testar a app antes do lançamento!", other: "Outro dispositivo", ios_h: "No iPhone", ios_p: "A app instala-se através do TestFlight, a ferramenta de testes da Apple. A ligação ajuda a instalá-lo, se necessário.", ios_btn: "Instalar com o TestFlight", and_h: "No Android", and_1: "Junte-se ao grupo de testadores com a sua conta Google (a da sua Play Store).", and_1btn: "Juntar-me ao grupo", and_2: "Depois aceite o convite e instale o Divine a partir do Google Play. Aguarde alguns minutos após o passo 1.", and_2btn: "Instalar a partir do Google Play", feedback: "Um problema, uma ideia? Escreva-nos para" }
+  };
+  var LANGS = ["fr", "en", "de", "es", "it", "nl", "pt"];
+  function choisir() {
+    var p = new URLSearchParams(location.search).get("lang");
+    if (p && T[p]) return p;
+    var prefs = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < prefs.length; i++) {
+      var c = String(prefs[i]).slice(0, 2).toLowerCase();
+      if (T[c]) return c;
+    }
+    return "en";
+  }
+  function appliquer(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = T[l][el.getAttribute("data-t")]; });
+    document.title = l === "fr" ? "Divine bêta" : "Divine beta";
+    var nav = document.querySelector(".lang");
+    nav.innerHTML = "";
+    LANGS.forEach(function (c) {
+      var a = document.createElement("a");
+      a.href = "?lang=" + c; a.textContent = c.toUpperCase();
+      if (c === l) a.setAttribute("aria-current", "true");
+      a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "?lang=" + c); appliquer(c); });
+      nav.appendChild(a);
+    });
+  }
+  appliquer(choisir());
+
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var sIos = document.getElementById("ios"), sAnd = document.getElementById("android");
+  if (ios || android) {
+    var premier = ios ? sIos : sAnd, second = ios ? sAnd : sIos;
+    document.getElementById("principal").appendChild(premier);
+    document.getElementById("secondaire").appendChild(second);
+    document.getElementById("autre").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
